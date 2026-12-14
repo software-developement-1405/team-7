@@ -19,3 +19,7 @@ def item_count(cart):
 
 def cheapest_price(prices):
     return min(prices.values())
+
+def remove_item(cart, name):
+    cart.pop(name, None)
+    return cart

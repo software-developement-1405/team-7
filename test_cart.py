@@ -11,7 +11,9 @@ def test_existing():
 # Add one test function per story below, for example:
 # def test_remove_item():
 #     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
-
+def test_remove_item():
+    assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
+    assert remove_item({"pen": 2}, "book") == {"pen": 2}
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
