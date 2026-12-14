@@ -23,3 +23,10 @@ def cheapest_price(prices):
 def remove_item(cart, name):
     cart.pop(name, None)
     return cart
+def apply_coupon_code(total, code):
+    if code == "OFF10":
+        return round(total * 0.9, 2)
+    elif code == "OFF20":
+        return round(total * 0.8, 2)
+    else:
+        return total

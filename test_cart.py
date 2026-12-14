@@ -15,6 +15,11 @@ def test_remove_item():
     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
     assert remove_item({"pen": 2}, "book") == {"pen": 2}
 
+def test_apply_coupon_code():
+    assert apply_coupon_code(100, "OFF10") == 90
+    assert apply_coupon_code(100, "OFF20") == 80
+    assert apply_coupon_code(100, "INVALID") == 100
+
 if __name__ == "__main__":
     # every test_* function in this file runs here
     for name, fn in list(globals().items()):
