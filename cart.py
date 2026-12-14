@@ -33,3 +33,6 @@ def apply_coupon_code(total, code):
 
 def is_empty(cart):
     return len(cart) == 0
+
+def price_with_vat(total, rate=0.2):
+    return round(total * (1 + rate), 2)
