@@ -15,6 +15,10 @@ def test_remove_item():
     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
     assert remove_item({"pen": 2}, "book") == {"pen": 2}
 
+def test_apply_coupon_code():
+    assert apply_coupon_code(100, "OFF10") == 90
+    assert apply_coupon_code(100, "OFF20") == 80
+    assert apply_coupon_code(100, "INVALID") == 100
 def test_is_empty():
     assert is_empty({}) is True
     assert is_empty({"pen": 1}) is False
