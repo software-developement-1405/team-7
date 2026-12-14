@@ -33,3 +33,6 @@ def apply_coupon_code(total, code):
 
 def is_empty(cart):
     return len(cart) == 0
+
+def shipping_cost(total):
+    return 0 if total >= 50 else 4.99
