@@ -23,9 +23,9 @@ def test_is_empty():
     assert is_empty({}) is True
     assert is_empty({"pen": 1}) is False
 
-def test_price_with_vat():
-    assert price_with_vat(100) == 120
-    assert price_with_vat(50, 0.1) == 55
+def test_shipping_cost():
+    assert shipping_cost(49.99) == 4.99
+    assert shipping_cost(50) == 0
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
