@@ -30,3 +30,6 @@ def apply_coupon_code(total, code):
         return round(total * 0.8, 2)
     else:
         return total
+
+def is_empty(cart):
+    return len(cart) == 0

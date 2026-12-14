@@ -19,6 +19,9 @@ def test_apply_coupon_code():
     assert apply_coupon_code(100, "OFF10") == 90
     assert apply_coupon_code(100, "OFF20") == 80
     assert apply_coupon_code(100, "INVALID") == 100
+def test_is_empty():
+    assert is_empty({}) is True
+    assert is_empty({"pen": 1}) is False
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
