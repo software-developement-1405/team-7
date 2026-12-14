@@ -23,3 +23,6 @@ def cheapest_price(prices):
 def remove_item(cart, name):
     cart.pop(name, None)
     return cart
+
+def is_empty(cart):
+    return len(cart) == 0
