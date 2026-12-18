@@ -45,3 +45,11 @@ def most_expensive_item(cart, prices):
     if not cart:
         return None
     return max(cart, key=lambda name: prices[name])
+
+def format_receipt(cart, prices):
+    lines = []
+    for name, qty in cart.items():
+        subtotal = round(prices[name] * qty, 2)
+        lines.append(f"{name} x {qty} = {subtotal}")
+    lines.append(f"Total: {total_price(cart, prices)}")
+    return "\n".join(lines)
