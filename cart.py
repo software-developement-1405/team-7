@@ -36,6 +36,10 @@ def is_empty(cart):
 
 def shipping_cost(total):
     return 0 if total >= 50 else 4.99
+def clear_cart(cart):
+    cart.clear()
+    return cart
+
 
 def most_expensive_item(cart, prices):
     if not cart:
