@@ -27,6 +27,11 @@ def test_shipping_cost():
     assert shipping_cost(49.99) == 4.99
     assert shipping_cost(50) == 0
 
+def test_clear_cart():
+    c = clear_cart({"pen": 1})
+    assert c == {} and is_empty(c)
+
+
 def test_most_expensive_item():
     assert most_expensive_item({"pen": 2, "book": 1}, {"pen": 1.5, "book": 12.0}) == "book"
     assert most_expensive_item({}, {"pen": 1.5}) is None
