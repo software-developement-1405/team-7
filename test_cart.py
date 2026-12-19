@@ -1,4 +1,5 @@
 from cart import *
+from cart import total_price, format_receipt
 
 
 def test_existing():
@@ -30,6 +31,12 @@ def test_shipping_cost():
 def test_most_expensive_item():
     assert most_expensive_item({"pen": 2, "book": 1}, {"pen": 1.5, "book": 12.0}) == "book"
     assert most_expensive_item({}, {"pen": 1.5}) is None
+
+def test_format_receipt():
+    cart = {"pen": 2, "book": 1}
+    prices = {"pen": 1.5, "book": 12.0}
+    result = format_receipt(cart, prices)
+    assert result == "pen x 2 = 3.0\nbook x 1 = 12.0\nTotal: 15.0"
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
