@@ -58,3 +58,4 @@ def test_late_fee():
     from arghavan_rules import late_fee
 
     assert late_fee(3) == 3  # fee for 3 late days
+    assert late_fee(30) == 10  # maximum late fee is 10
