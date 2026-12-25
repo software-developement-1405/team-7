@@ -12,6 +12,8 @@ Run all tests using:
 - test_arghavan_review.py: Additional tests for the is_empty function.
 - test_arghavan_rules.py: Tests for business rules and checkout flow.
 - arghavan_rules.py: Contains the business rule functions.
+- arghavan_quantity.py: Validates quantities between 1 and 99.
+- test_arghavan_quantity.py: Tests normal, boundary, and special quantity cases.
 
 ## Cases
 
@@ -19,6 +21,11 @@ Run all tests using:
 - Shipping cost for 30 is 4.99.
 - Shipping cost for 100 is 0.
 - A 10% discount on 100 gives 90.
+
+### Quantity cases
+- Normal: Quantity 5 is valid.
+- Boundary: Quantities 1 and 99 are valid.
+- Special: Quantity 0 and string "5" are invalid.
 
 ### Boundary cases
 - Shipping cost for exactly 50 is 0.

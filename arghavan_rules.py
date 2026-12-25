@@ -24,3 +24,10 @@ def total_price(cart, prices):
 def late_fee(days):
     """Calculate late fee with a maximum limit of 10."""
     return min(days, 10)
+
+def test_assert_not_equal():
+    assert final_price(100, 10) != 100
+
+
+def test_assert_custom_message():
+    assert is_adult(18) is True, "A person aged 18 must be an adult"
