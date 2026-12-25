@@ -6,6 +6,10 @@ Run all tests using:
 
     python -m pytest
 
+Run quantity tests separately:
+
+    python -m pytest test_arghavan_quantity.py
+
 ## Files
 
 - test_cart.py: Tests for existing shopping cart functions.
@@ -37,3 +41,13 @@ Run all tests using:
 - 100% discount.
 - Zero original price.
 - Maximum late fee is 10.
+
+## Individual Homework 9
+
+### Function
+`is_valid_quantity(quantity)` checks whether the quantity is an integer between 1 and 99.
+
+### Test Cases
+- Normal: 5 is valid.
+- Boundary: 1 and 99 are valid.
+- Special: 0 and "5" are invalid.
