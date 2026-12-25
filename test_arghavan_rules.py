@@ -2,13 +2,17 @@ from arghavan_rules import is_adult, shipping_cost, final_price, total_price
 
 
 def test_shipping_cost():
-    assert shipping_cost(30) == 4.99  # normal shipping fee
-    assert shipping_cost(100) == 0  # free shipping
-    assert shipping_cost(50) == 0  # minimum free shipping limit
-    assert shipping_cost(49.99) == 4.99  # just below free shipping limit
-    assert shipping_cost(0) == 4.99  # zero purchase amount
+    # Normal cases
+    assert shipping_cost(30) == 4.99
+    assert shipping_cost(100) == 0
 
+    # Boundary cases
+    assert shipping_cost(50) == 0
+    assert shipping_cost(49.99) == 4.99
 
+    # Special case
+    assert shipping_cost(0) == 4.99
+    
 def test_is_adult():
     assert is_adult(30) is True  # adult
     assert is_adult(18) is True  # exactly 18 years old
@@ -18,12 +22,20 @@ def test_is_adult():
 
 
 def test_final_price():
-    assert final_price(100, 0) == 100  # no discount
-    assert final_price(100, 10) == 90  # 10 percent discount
-    assert final_price(100, 100) == 0  # full discount
-    assert final_price(0, 20) == 0  # zero original price
-    assert final_price(80, 10) != 80  # discounted price is not original price
+    # No discount
+    assert final_price(100, 0) == 100
 
+    # Regular discount
+    assert final_price(100, 10) == 90
+
+    # Full discount
+    assert final_price(100, 100) == 0
+
+    # Zero original price
+    assert final_price(0, 20) == 0
+
+    # Decimal price
+    assert final_price(49.99, 10) == 44.99
 
 def test_cart_membership():
     cart = {"apple": 2, "milk": 1}
