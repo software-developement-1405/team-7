@@ -53,3 +53,8 @@ def test_total_price():
 
     # Assert
     assert result == 6.0  # calculate total cart price
+
+def test_late_fee():
+    from arghavan_rules import late_fee
+
+    assert late_fee(3) == 3  # fee for 3 late days
