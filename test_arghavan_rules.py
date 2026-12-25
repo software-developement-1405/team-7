@@ -59,3 +59,34 @@ def test_late_fee():
 
     assert late_fee(3) == 3  # fee for 3 late days
     assert late_fee(30) == 10  # maximum late fee is 10
+    
+def test_checkout_flow():
+    # Arrange
+    cart = {"book": 5}
+    prices = {"book": 15}
+
+    # Act
+    total = total_price(cart, prices)
+    discounted = final_price(total, 20)
+    shipping = shipping_cost(discounted)
+
+    # Assert
+    assert total == 75
+    assert discounted == 60
+    assert shipping == 0
+
+
+def test_checkout_flow_with_shipping_fee():
+    # Arrange
+    cart = {"book": 5}
+    prices = {"book": 12}
+
+    # Act
+    total = total_price(cart, prices)
+    discounted = final_price(total, 20)
+    shipping = shipping_cost(discounted)
+
+    # Assert
+    assert total == 60
+    assert discounted == 48
+    assert shipping == 4.99
