@@ -5,7 +5,7 @@ def is_adult(age):
 
 def shipping_cost(total):
     """Calculate shipping cost based on the cart total."""
-    # Orders of 50 or more qualify for free shipping.
+	# Free shipping at 50 encourages customers to place larger orders.
     if total >= 50:
         return 0
     return 4.99
