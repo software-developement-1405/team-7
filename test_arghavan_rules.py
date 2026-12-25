@@ -90,3 +90,10 @@ def test_checkout_flow_with_shipping_fee():
     assert total == 60
     assert discounted == 48
     assert shipping == 4.99
+
+def test_assert_not_equal():
+    assert final_price(100, 10) != 100
+
+
+def test_assert_custom_message():
+    assert is_adult(18) is True, "A person aged 18 must be an adult"
