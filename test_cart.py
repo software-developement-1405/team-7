@@ -29,20 +29,40 @@ def test_shipping_cost():
     assert shipping_cost(50) == 0  # Free shipping at exactly 50 euros
 
 def test_clear_cart():
-    c = clear_cart({"pen": 1})  # Clear a cart with one item
-    assert c == {}  # Check that cart is empty
-    assert is_empty(c)  # Verify that the cart is empty
+    c = clear_cart({"pen": 1})
+    assert c == {} and is_empty(c) # empty cart
 
 
 def test_most_expensive_item():
-    assert most_expensive_item({"pen": 2, "book": 1}, {"pen": 1.5, "book": 12.0}) == "book"  # Find the item with the highest unit price
-    assert most_expensive_item({}, {"pen": 1.5}) is None  # Return None for an empty cart
+    assert most_expensive_item({"pen": 2, "book": 1}, {"pen": 1.5, "book": 12.0}) == "book" # cart with multiple items
+    assert most_expensive_item({}, {"pen": 1.5}) is None # empty cart
 
 def test_format_receipt():
     cart = {"pen": 2, "book": 1}  # Prepare cart items
     prices = {"pen": 1.5, "book": 12.0}  # Prepare item prices
     result = format_receipt(cart, prices)  # Generate receipt
     assert result == "pen x 2 = 3.0\nbook x 1 = 12.0\nTotal: 15.0"  # Check receipt content
+
+def test_final_price():
+    assert final_price(100, 20) == 80.0
+    assert final_price(50, 10) == 45.0
+    assert final_price(100, 0) == 100.0
+    assert final_price(100, 100) == 0.0
+    assert final_price(0, 20) == 0.0
+
+
+def test_checkout_flow():
+    total = total_price({"book": 5}, {"book": 15.0})
+    total = final_price(total, 20)
+    assert total == 60.0
+    assert shipping_cost(total) == 0
+
+
+def test_checkout_flow_with_shipping():
+    total = total_price({"book": 5}, {"book": 12.0})
+    total = final_price(total, 20)
+    assert total == 48.0
+    assert shipping_cost(total) == 4.99
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
