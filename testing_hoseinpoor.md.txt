@@ -1,0 +1,15 @@
+# Testing Documentation
+
+## Run tests
+pytest
+
+## Files
+- cart.py: Shopping cart functions
+- test_cart.py: Tests for cart functions
+- test_hoseinpoor_fee.py: Tests for late_fee using TDD
+
+## Test Cases
+- Normal cases
+- Boundary cases (50 euros)
+- Special cases (zero)
+- Checkout integration tests

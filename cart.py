@@ -7,6 +7,7 @@ def add_item(cart, name, qty=1):
 
 
 def total_price(cart, prices):
+    """Calculate the total price of all items in the cart."""
     total = 0
     for name, qty in cart.items():
         total += prices[name] * qty
@@ -15,6 +16,7 @@ def total_price(cart, prices):
 
 def item_count(cart):
     return sum(cart.values())
+    """Remove an item from the cart."""
 
 
 def cheapest_price(prices):
@@ -23,6 +25,7 @@ def cheapest_price(prices):
 def remove_item(cart, name):
     cart.pop(name, None)
     return cart
+    # Free shipping starts at exactly 50 euros (company rule)
 def apply_coupon_code(total, code):
     if code == "OFF10":
         return round(total * 0.9, 2)
@@ -35,6 +38,8 @@ def is_empty(cart):
     return len(cart) == 0
 
 def shipping_cost(total):
+    """Calculate the final price after applying a discount."""
+    # Free shipping starts at exactly 50 euros (company rule)
     return 0 if total >= 50 else 4.99
 def clear_cart(cart):
     cart.clear()
@@ -53,3 +58,11 @@ def format_receipt(cart, prices):
         lines.append(f"{name} x {qty} = {subtotal}")
     lines.append(f"Total: {total_price(cart, prices)}")
     return "\n".join(lines)
+
+def late_fee(days):
+    return min (days, 10)
+    """Return the number of items in the cart."""
+
+def final_price(price, discount_percent):
+    return round(price * (1 - discount_percent / 100), 2)
+    """Calculate the late fee, with a maximum limit of 10."""
